@@ -1,0 +1,59 @@
+.vc-member-list-decorators-wrapper:has(> .dm-streak) {
+    margin-inline-start: auto;
+    padding-inline-start: 3px;
+    flex: none;
+}
+
+.dm-streak {
+    display: inline-flex;
+    flex: none;
+    order: 10;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 5px 1px 3px;
+    border-radius: 12px;
+    font: 600 12px/16px var(--font-primary, sans-serif);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-normal, #eee);
+    background: color-mix(in srgb, currentColor 9%, transparent);
+    white-space: nowrap;
+}
+
+.dm-streak[data-icon=fire] { --ink: #ff8438; }
+.dm-streak[data-icon=heart] { --ink: #ff506c; }
+.dm-streak[data-icon=skull] { --ink: #eeeaf8; }
+.dm-streak[data-icon=clock] { --ink: #ffbf54; }
+.dm-streak svg { color: var(--ink); overflow: visible; }
+.dm-streak .dms-eyes { fill: #302b39; }
+.dm-streak.broken { opacity: .62; filter: grayscale(1); }
+.dm-streak.active:not([data-level="0"]) svg {
+    filter: drop-shadow(0 0 var(--radius, 2px) color-mix(in srgb, var(--aura, var(--ink)) var(--alpha, 38%), transparent));
+}
+.dm-streak.active[data-level="1"][data-icon=heart] { --aura: #ffa6d2; }
+.dm-streak.active:not([data-level="0"], [data-level="1"]) { --alpha: 68%; --radius: 3px; }
+.dm-streak.active:not([data-level="0"], [data-level="1"])[data-icon=skull] { --aura: #b278ff; }
+.dm-streak.active[data-level="4"][data-icon=fire] { --ink: #57baff; }
+.dm-streak.active[data-level="5"][data-icon=fire] { --ink: #be78ff; }
+.dm-streak.active[data-level="5"] { --radius: 5px; }
+.dm-streak.active[data-level="5"][data-icon=heart] { --aura: #ff75ba; }
+.dm-streak.active[data-level="6"] svg { stroke: #ffcf61; stroke-width: 1.2; --aura: #ffcf61; }
+.dm-streak.active[data-level="6"][data-icon=fire] { --ink: #ffbf36; }
+.dm-streak.active:is([data-level="3"], [data-level="4"], [data-level="5"], [data-level="6"]) .dms-eyes {
+    fill: #9861ef;
+    stroke: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dm-streak.active[data-icon=heart][data-level="3"] svg { animation: dms-beat 2.6s ease-in-out infinite; }
+    .dm-streak.active[data-icon=heart]:is([data-level="4"], [data-level="5"], [data-level="6"]) svg { animation: dms-double 2.8s ease-in-out infinite; }
+    .dm-streak.active[data-icon=fire]:is([data-level="3"], [data-level="4"], [data-level="5"], [data-level="6"]) svg {
+        transform-origin: center bottom;
+        animation: dms-flame 1.9s ease-in-out infinite;
+    }
+    .dm-streak.active:is([data-level="4"], [data-level="5"], [data-level="6"]) .dms-eyes { animation: dms-glint 3s ease-in-out infinite; }
+}
+
+@keyframes dms-beat { 16% { transform: scale(1.1); } 36% { transform: scale(1); } }
+@keyframes dms-double { 12%, 32% { transform: scale(1.11); } 22%, 46% { transform: scale(1); } }
+@keyframes dms-flame { 35% { transform: scale(.96, 1.07); } 70% { transform: scale(1.03, .97); } }
+@keyframes dms-glint { 50% { fill: #dcadff; } }

@@ -1,0 +1,7 @@
+/previous-build/
+/before-speedup/
+/.check/
+/node_modules/
+*.zip
+*.log
+.env*
